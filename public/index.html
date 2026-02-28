@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support Center</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Customer Support Center</h1>
+      <p>Submit issues, check ticket status, and browse help resources.</p>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2>Create a Support Ticket</h2>
+        <form id="ticket-form">
+          <label>
+            Name
+            <input id="name" name="name" type="text" required />
+          </label>
+
+          <label>
+            Email
+            <input id="email" name="email" type="email" required />
+          </label>
+
+          <label>
+            Subject
+            <input id="subject" name="subject" type="text" required />
+          </label>
+
+          <label>
+            Message
+            <textarea id="message" name="message" rows="4" required></textarea>
+          </label>
+
+          <label>
+            Priority
+            <select id="priority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+
+          <button type="submit">Submit ticket</button>
+        </form>
+        <p id="form-feedback" class="feedback"></p>
+      </section>
+
+      <section class="card">
+        <h2>Active Tickets</h2>
+        <ul id="ticket-list" class="ticket-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Frequently Asked Questions</h2>
+        <ul id="faq-list" class="faq-list"></ul>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
