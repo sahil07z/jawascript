@@ -3,63 +3,94 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Support Center</title>
+    <title>Acme Support Center</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="hero">
-      <h1>Customer Support Center</h1>
-      <p>Submit issues, check ticket status, and browse help resources.</p>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">AcmeCare</div>
+        <nav>
+          <a href="#new-ticket">New Ticket</a>
+          <a href="#tickets">Tickets</a>
+          <a href="#faqs">FAQs</a>
+        </nav>
+      </div>
     </header>
 
-    <main class="layout">
-      <section class="card">
-        <h2>Create a Support Ticket</h2>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Customer Support</p>
+        <h1>Professional support, whenever your team needs it.</h1>
+        <p class="hero-copy">
+          Submit an issue, monitor progress in real time, and browse our curated help articles.
+        </p>
+      </div>
+    </section>
+
+    <main class="container grid">
+      <section id="new-ticket" class="panel panel-form">
+        <h2>Create Support Ticket</h2>
+        <p class="muted">Please share as much detail as possible so we can help quickly.</p>
+
         <form id="ticket-form">
-          <label>
-            Name
-            <input id="name" name="name" type="text" required />
-          </label>
+          <div class="form-row">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" placeholder="Jane Doe" required />
+          </div>
 
-          <label>
-            Email
-            <input id="email" name="email" type="email" required />
-          </label>
+          <div class="form-row">
+            <label for="email">Work Email</label>
+            <input id="email" name="email" type="email" placeholder="jane@company.com" required />
+          </div>
 
-          <label>
-            Subject
-            <input id="subject" name="subject" type="text" required />
-          </label>
+          <div class="form-row">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" placeholder="Unable to access reports" required />
+          </div>
 
-          <label>
-            Message
-            <textarea id="message" name="message" rows="4" required></textarea>
-          </label>
+          <div class="form-row">
+            <label for="message">Issue Details</label>
+            <textarea id="message" name="message" rows="5" placeholder="Describe the issue and any error messages." required></textarea>
+          </div>
 
-          <label>
-            Priority
+          <div class="form-row">
+            <label for="priority">Priority</label>
             <select id="priority" name="priority">
               <option value="low">Low</option>
               <option value="medium" selected>Medium</option>
               <option value="high">High</option>
             </select>
-          </label>
+          </div>
 
-          <button type="submit">Submit ticket</button>
+          <button type="submit" class="btn-primary">Submit Ticket</button>
         </form>
-        <p id="form-feedback" class="feedback"></p>
+
+        <p id="form-feedback" class="feedback" aria-live="polite"></p>
       </section>
 
-      <section class="card">
-        <h2>Active Tickets</h2>
+      <section id="tickets" class="panel">
+        <div class="panel-head">
+          <h2>Open Tickets</h2>
+          <span class="muted">Live queue</span>
+        </div>
         <ul id="ticket-list" class="ticket-list"></ul>
       </section>
 
-      <section class="card">
-        <h2>Frequently Asked Questions</h2>
+      <section id="faqs" class="panel">
+        <div class="panel-head">
+          <h2>Frequently Asked Questions</h2>
+          <span class="muted">Self-service resources</span>
+        </div>
         <ul id="faq-list" class="faq-list"></ul>
       </section>
     </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>© 2026 AcmeCare Support. Fast, secure, and dependable customer service.</p>
+      </div>
+    </footer>
 
     <script src="app.js" defer></script>
   </body>

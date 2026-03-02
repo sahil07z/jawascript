@@ -20,9 +20,16 @@ async function fetchJson(url, options = {}) {
   return data;
 }
 
+function titleCase(value) {
+  return value
+    .split('_')
+    .join(' ')
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
 function renderTickets(tickets) {
   if (!tickets.length) {
-    ticketList.innerHTML = '<li>No tickets yet.</li>';
+    ticketList.innerHTML = '<li class="ticket"><p>No tickets available yet.</p></li>';
     return;
   }
 
@@ -30,11 +37,13 @@ function renderTickets(tickets) {
     .map(
       (ticket) => `
       <li class="ticket">
-        <strong>#${ticket.id} ${ticket.subject}</strong>
+        <h3>#${ticket.id} · ${ticket.subject}</h3>
         <p>${ticket.message}</p>
-        <p><small>${ticket.name} • ${ticket.email}</small></p>
-        <span class="badge status-${ticket.status}">${ticket.status.replace('_', ' ')}</span>
-        <span class="badge">${ticket.priority}</span>
+        <p class="ticket-meta">${ticket.name} · ${ticket.email}</p>
+        <div class="badges">
+          <span class="badge status-${ticket.status}">${titleCase(ticket.status)}</span>
+          <span class="badge badge-priority">${titleCase(ticket.priority)}</span>
+        </div>
       </li>
     `
     )
@@ -42,11 +51,16 @@ function renderTickets(tickets) {
 }
 
 function renderFaqs(faqs) {
+  if (!faqs.length) {
+    faqList.innerHTML = '<li class="faq"><p>No FAQs available right now.</p></li>';
+    return;
+  }
+
   faqList.innerHTML = faqs
     .map(
       (faq) => `
       <li class="faq">
-        <strong>${faq.question}</strong>
+        <h3>${faq.question}</h3>
         <p>${faq.answer}</p>
       </li>
     `
@@ -62,7 +76,8 @@ async function loadData() {
 
 ticketForm.addEventListener('submit', async (event) => {
   event.preventDefault();
-  feedback.textContent = 'Submitting...';
+  feedback.classList.remove('error');
+  feedback.textContent = 'Submitting ticket...';
 
   const formData = new FormData(ticketForm);
   const payload = Object.fromEntries(formData.entries());
@@ -77,10 +92,12 @@ ticketForm.addEventListener('submit', async (event) => {
     ticketForm.reset();
     await loadData();
   } catch (error) {
+    feedback.classList.add('error');
     feedback.textContent = error.message;
   }
 });
 
 loadData().catch((error) => {
+  feedback.classList.add('error');
   feedback.textContent = `Unable to load data: ${error.message}`;
 });
